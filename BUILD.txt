@@ -1,0 +1,53 @@
+Condor UDP Splitter 1.5.3
+C# 7.3 / Windows Forms / .NET Framework 4.8 / Any CPU
+
+Open CondorSplitter.sln in Visual Studio with the .NET desktop development
+workload and .NET Framework 4.8 targeting pack. Choose CondorSplitter
+as the startup project. MainForm.cs has a Windows Forms designer file.
+No NuGet packages are required. Only the manual update check queries
+the public GitHub releases API. Help opens the README in a browser.
+
+In Developer Command Prompt, from the solution directory
+  msbuild CondorSplitter.sln /t:Rebuild /p:Configuration=Release /m:1
+  Tests\bin\Release\Tests.exe
+
+Output: CondorSplitter\bin\Release\CondorSplitter.exe
+Tests is an executable regression suite. Exit code 0 means success.
+Close existing splitter instances and simulator clients before tests.
+Tests use local UDP ports 55276-55281, 55310-55316 and 55330-55331
+and temporary OS-assigned sockets. They create a private Run-* folder
+beside Tests.exe for settings, screenshots and test processes. An
+isolated copy of the app is launched for the single-instance check.
+The tests need no simulator, hardware or Internet access. They substitute
+HTTP responses, browser launches and dialog answers for the main links
+and tray menu. Tests check layout and a shared busy state. They also inject a
+transparent native window and simulated display notifications.
+
+Alternative command used on this Windows build host with .NET SDK 10
+and the .NET Framework 4.8 runtime but no separate targeting pack:
+  dotnet msbuild CondorSplitter.sln -t:Rebuild -p:Configuration=Release -p:FrameworkPathOverride=C:\Windows\Microsoft.NET\Framework64\v4.0.30319 -p:BypassFrameworkInstallChecks=true -warnaserror -m:1
+
+Keep the generated CondorSplitter.exe.config with the executable for per-monitor DPI awareness. Tests check the window DPI context on modern Windows 10 or 11.
+
+The rate tests also bind loopback UDP ports 55340-55346. Test timing depends on normal Windows scheduling. The test suite simulates six local clients without simulator software.
+
+
+The routing tests also use local UDP ports 55277, 55278, 55279 and 55360. The form designer provides the shell. Outputs.cs builds the editable rows at runtime.
+
+Release checklist
+-----------------
+Support.cs targets JBlyth/Condor-UDP-Splitter. Use a stable release tag
+such as v1.5.3 matching AssemblyVersion. Attach the Windows ZIP with
+CondorSplitter.exe, CondorSplitter.exe.config, Readme.txt and LICENSE.
+Include README.md, docs/splitter.png and docs/editing.png.
+The compact window uses 752 x 453 client pixels for four outputs at
+96 DPI. Check both the locked and editing views after layout changes.
+The suite tests column fit, tick locking and the warning area at the
+host display scale. Placement calculations simulate six scales.
+After publication verify Check for updates and Help and support from
+both the main window and the tray against the live site.
+Exclude local settings, bin, obj and Run-* directories.
+
+
+
+

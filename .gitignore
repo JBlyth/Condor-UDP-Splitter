@@ -1,0 +1,11 @@
+.vs/
+bin/
+obj/
+Run-*/
+*.user
+*.suo
+*.pdb
+Routes.xml
+Routes.xml.tmp
+Ports.txt
+Startup.txt
