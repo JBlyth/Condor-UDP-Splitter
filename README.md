@@ -62,6 +62,29 @@ The executable is unsigned.
 | CoTASA | 55277 | Receives directly from the splitter |
 | FFB-Bridge | 55278 | Off by default. Verify your setup before enabling |
 
+### Important — turn off existing UDP forwarding
+
+When Condor sends directly to the splitter, each application receives its own feed. Leaving an old forwarding chain active can cause duplicate packets or a loop.
+
+1. Close CoTASA and CoMoMap. Back up `CoTASA.ini` and `CoMoMap.ini`.
+2. In each file, put `#` at the start of any active `Forward Port` and `Forward Address` lines. Your values may differ. Leave the listening port enabled. If there are no active forwarding lines, skip this step.
+
+   Before
+   ```ini
+   Forward Port=55279
+   Forward Address=127.0.0.1
+   ```
+
+   After
+   ```ini
+   # Forward Port=55279
+   # Forward Address=127.0.0.1
+   ```
+
+3. Save the files and restart the applications. If you use FFB-Bridge, switch off its optional UDP forwarding too. Check live data in each receiver.
+
+**Older setup:** If CoTASA still feeds the splitter, keep that forwarding active and leave the splitter's CoTASA output unticked until you switch Condor to send directly to the splitter.
+
 ![Compact running view showing three active outputs and FFB-Bridge unticked](docs/splitter.png)
 
 A **tick** means the splitter forwards to that output. An **empty box** means the output is off. While forwarding, the names, ports, intervals and output ticks are locked. Select **Stop / Edit** to change them. The two startup options below the list remain available at any time.

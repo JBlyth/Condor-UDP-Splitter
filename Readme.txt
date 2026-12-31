@@ -166,6 +166,34 @@ CoMoMap     55279  On   Check MacCready updates in the application.
 CoTASA      55277  On   May warn that Condor sends to a different port.
 FFB-Bridge  55278  Off  Verify compatibility before enabling.
 
+IMPORTANT - Turn off existing UDP forwarding
+--------------------------------------------
+When Condor sends directly to the splitter, each application receives
+its own feed. An old forwarding chain can cause duplicates or a loop.
+
+1. Close CoTASA and CoMoMap. Back up CoTASA.ini and CoMoMap.ini.
+2. In each file, put # at the start of any active Forward Port and
+   Forward Address lines. Your values may differ. Leave the listening
+   port enabled. Skip this step if no forwarding lines are active.
+
+   Before
+   Forward Port=55279
+   Forward Address=127.0.0.1
+
+   After
+   # Forward Port=55279
+   # Forward Address=127.0.0.1
+
+3. Save the files and restart the applications. If you use FFB-Bridge,
+   switch off its optional UDP forwarding too. Check live data in each
+   receiver.
+
+Older setup - If CoTASA still feeds the splitter, keep that forwarding
+active and leave the splitter's CoTASA output unticked until you switch
+Condor to send directly to the splitter.
+
+XCSoar and CoTASA port settings
+------------------------------
 If XCSoar's list omits 55280, close XCSoar and back up the active
 Condor.prf. In a text editor find the UDP port for the Condor telemetry
 device. Change only that port value (often 55278) to 55280. Save, restart
